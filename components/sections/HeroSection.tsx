@@ -1,41 +1,46 @@
 'use client'
 
-import { ArrowRight, Sparkles, Shield, Clock, Award } from 'lucide-react'
+import { ArrowRight, Shield, Clock, Award } from 'lucide-react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import dynamic from 'next/dynamic'
 
-// Dynamic import for the 3D model to avoid SSR issues
+// Dynamic import for the 3D model - NO SSR
 const FootModel = dynamic(() => import('@/components/3d/FootModel'), {
   ssr: false,
-  loading: () => (
-    <div className="w-full h-full min-h-[500px] flex items-center justify-center">
-      <div className="relative">
-        <div className="w-32 h-32 bg-sage-200/50 rounded-full animate-pulse" />
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-16 h-16 border-4 border-sage-400 border-t-transparent rounded-full animate-spin" />
-        </div>
-      </div>
-    </div>
-  )
+  loading: () => null
 })
 
 export default function HeroSection() {
   return (
-    <section id="accueil" className="relative min-h-screen flex items-center overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-sage-50 via-cream to-sand-50" />
+    <section id="accueil" className="relative h-screen lg:min-h-screen flex flex-col lg:flex-row lg:items-center overflow-x-hidden overflow-y-hidden lg:overflow-y-visible">
+      {/* Base gradient background - More pronounced sage tones */}
+      <div className="absolute inset-0 bg-gradient-to-br from-sage-100 via-sage-50 to-cream" />
       
-      {/* Animated gradient orbs */}
-      <div className="absolute top-20 right-0 w-[700px] h-[700px] bg-gradient-to-br from-sage-300/40 to-sage-400/20 rounded-full blur-3xl animate-pulse" />
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-gradient-to-tr from-sand-200/50 to-sand-300/30 rounded-full blur-3xl" />
-      <div className="absolute top-1/2 left-1/3 w-[300px] h-[300px] bg-sage-200/30 rounded-full blur-2xl animate-pulse" style={{ animationDelay: '1s' }} />
+      {/* Animated gradient orbs - More visible, contained on mobile */}
+      <div className="absolute top-20 right-0 w-[400px] lg:w-[700px] h-[400px] lg:h-[700px] bg-gradient-to-br from-sage-200/60 to-sage-300/40 rounded-full blur-3xl" />
+      <div className="absolute bottom-0 left-0 w-[300px] lg:w-[500px] h-[300px] lg:h-[500px] bg-gradient-to-tr from-sand-200/50 to-sand-300/30 rounded-full blur-3xl" />
       
-      {/* Subtle pattern */}
-      <div className="absolute inset-0 grain" />
+      {/* 3D Foot Model - Desktop: absolute, Mobile: in flow at top */}
+      <div className="hidden lg:block absolute inset-0 z-[1]">
+        <FootModel forceMobile={false} />
+      </div>
       
-      <div className="container-main relative z-10 pt-24">
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+      {/* Mobile 3D Model - 60% of (100vh - 64px header) */}
+      <div className="lg:hidden relative h-[calc((100vh-64px)*0.6)] w-full pt-16 z-[1]">
+        <FootModel className="!relative w-full h-full" forceMobile={true} />
+      </div>
+      
+      {/* Overlay gradient for text readability - ABOVE 3D */}
+      <div className="absolute inset-0 bg-gradient-to-r from-cream via-cream/90 to-transparent z-[2] hidden lg:block" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-cream/80 to-cream z-[2] lg:hidden" />
+      
+      {/* Subtle grain texture */}
+      <div className="absolute inset-0 grain z-[3] pointer-events-none" />
+      
+      {/* Mobile: 40% of (100vh - 64px header) */}
+      <div className="container-main relative z-[10] lg:flex-1 flex flex-col justify-start lg:justify-center pt-0 lg:pt-24 pb-4 lg:pb-0 h-[calc((100vh-64px)*0.4)] lg:h-auto">
+        <div className="grid lg:grid-cols-[55%_45%] gap-4 lg:gap-8 items-center">
           {/* Content */}
           <motion.div 
             initial={{ opacity: 0, y: 30 }}
@@ -43,23 +48,22 @@ export default function HeroSection() {
             transition={{ duration: 0.8, ease: 'easeOut' }}
             className="text-center lg:text-left"
           >
-            {/* Badge */}
+            {/* Badge - Hidden on mobile */}
             <motion.div 
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.2, duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-white/80 backdrop-blur-sm rounded-full border border-sage-200 mb-6"
+              className="hidden lg:inline-flex items-center gap-2 px-4 py-2 bg-white/90 backdrop-blur-sm rounded-full border border-sage-200 shadow-sm mb-6"
             >
-              <Sparkles className="w-4 h-4 text-sage-600" />
-              <span className="text-sm font-medium text-sage-700">Cabinet de podologie à Paris 14ème</span>
+              <span className="text-sm font-medium text-sage-700">Cabinet de podologie à Nivelles</span>
             </motion.div>
 
-            {/* Headline */}
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-semibold leading-[1.1] text-forest mb-6">
-              Prenez soin de{' '}
+            {/* Headline - Larger on mobile for 2 lines */}
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-semibold leading-[1.1] text-forest mb-3 lg:mb-6">
+              <span className="lg:whitespace-nowrap">Prenez soin de{' '}
               <span className="relative inline-block">
                 <span className="relative z-10">vos pieds</span>
-                <svg className="absolute -bottom-2 left-0 w-full" viewBox="0 0 200 12" fill="none">
+                <svg className="absolute -bottom-1 lg:-bottom-2 left-0 w-full" viewBox="0 0 200 12" fill="none">
                   <path 
                     d="M2 8C50 2 150 2 198 8" 
                     stroke="currentColor" 
@@ -68,51 +72,56 @@ export default function HeroSection() {
                     className="text-sage-400"
                   />
                 </svg>
-              </span>
-              ,{' '}
+              </span></span>,
+              <br />
               <span className="text-sage-600">ils vous portent</span>
             </h1>
 
-            <p className="text-lg lg:text-xl text-forest/70 leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0">
-              Podologue diplômé d&apos;État avec plus de 10 ans d&apos;expérience, 
+            <p className="text-sm lg:text-xl text-forest/70 leading-relaxed mb-4 lg:mb-8 max-w-xl mx-auto lg:mx-0">
+              Podologue diplômé avec plus de 10 ans d&apos;expérience, 
               je vous accompagne avec des soins personnalisés pour votre confort et votre bien-être.
             </p>
 
-            {/* CTAs */}
+            {/* CTAs - Compact side by side on mobile */}
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.6 }}
-              className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
+              className="flex flex-row gap-2 lg:gap-4 justify-center lg:justify-start"
             >
-              <Link href="#contact" className="btn-primary group">
-                Prendre rendez-vous
-                <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+              <Link href="#contact" className="btn-primary group text-sm lg:text-base px-4 lg:px-6 py-2.5 lg:py-3">
+                Prendre RDV
+                <ArrowRight className="w-4 h-4 ml-1 lg:ml-2 group-hover:translate-x-1 transition-transform" />
               </Link>
-              <Link href="#services" className="btn-secondary">
-                Découvrir nos soins
+              <Link href="#services" className="btn-secondary text-sm lg:text-base px-4 lg:px-6 py-2.5 lg:py-3">
+                Nos soins
               </Link>
             </motion.div>
 
-            {/* Trust indicators */}
+            {/* Trust indicators - Hidden on mobile */}
             <motion.div 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.6, duration: 0.6 }}
-              className="flex flex-wrap items-center gap-6 mt-10 justify-center lg:justify-start"
+              className="hidden lg:flex flex-wrap items-center gap-6 mt-10 justify-center lg:justify-start"
             >
               <div className="flex items-center gap-2">
                 <div className="flex -space-x-2">
-                  {[1, 2, 3, 4].map((i) => (
-                    <div 
+                  {['https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=32&h=32&fit=crop&q=80',
+                    'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=32&h=32&fit=crop&q=80',
+                    'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=32&h=32&fit=crop&q=80',
+                    'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&h=32&fit=crop&q=80'
+                  ].map((src, i) => (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img 
                       key={i} 
-                      className="w-8 h-8 rounded-full bg-sage-200 border-2 border-cream flex items-center justify-center text-xs font-medium text-sage-700"
-                    >
-                      {['M', 'S', 'L', 'P'][i-1]}
-                    </div>
+                      src={src}
+                      alt=""
+                      className="w-8 h-8 rounded-full border-2 border-cream object-cover"
+                    />
                   ))}
                 </div>
-                <span className="text-sm text-forest/60">+500 patients</span>
+                <span className="text-sm text-forest/60">+140 avis</span>
               </div>
               <div className="flex items-center gap-1">
                 {[1, 2, 3, 4, 5].map((i) => (
@@ -120,98 +129,68 @@ export default function HeroSection() {
                     <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                   </svg>
                 ))}
-                <span className="text-sm text-forest/60 ml-1">4.9/5</span>
+                <span className="text-sm text-forest/60 ml-1">9.9/10</span>
               </div>
             </motion.div>
 
-            {/* Key benefits */}
+            {/* Key benefits - Hidden on mobile, compact width */}
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8, duration: 0.6 }}
-              className="grid grid-cols-3 gap-4 mt-8 pt-8 border-t border-sage-200"
+              className="hidden lg:block mt-8 pt-6 max-w-md"
             >
-              <div className="text-center lg:text-left">
-                <div className="w-10 h-10 mx-auto lg:mx-0 bg-sage-100 rounded-xl flex items-center justify-center mb-2">
-                  <Shield className="w-5 h-5 text-sage-600" />
+              <div className="border-t border-sage-200/50 mb-6" style={{ width: '80%' }} />
+              <div className="grid grid-cols-3 gap-2">
+                <div className="text-left">
+                  <div className="w-9 h-9 bg-white/80 backdrop-blur-sm rounded-xl flex items-center justify-center mb-1.5 shadow-sm">
+                    <Shield className="w-4 h-4 text-sage-600" />
+                  </div>
+                  <p className="text-sm font-medium text-forest">Conventionné</p>
+                  <p className="text-xs text-forest/50">INAMI</p>
                 </div>
-                <p className="text-sm font-medium text-forest">Conventionné</p>
-                <p className="text-xs text-forest/50">Secteur 1</p>
-              </div>
-              <div className="text-center lg:text-left">
-                <div className="w-10 h-10 mx-auto lg:mx-0 bg-sage-100 rounded-xl flex items-center justify-center mb-2">
-                  <Clock className="w-5 h-5 text-sage-600" />
+                <div className="text-left">
+                  <div className="w-9 h-9 bg-white/80 backdrop-blur-sm rounded-xl flex items-center justify-center mb-1.5 shadow-sm">
+                    <Clock className="w-4 h-4 text-sage-600" />
+                  </div>
+                  <p className="text-sm font-medium text-forest">RDV rapide</p>
+                  <p className="text-xs text-forest/50">Sous 48h</p>
                 </div>
-                <p className="text-sm font-medium text-forest">RDV rapide</p>
-                <p className="text-xs text-forest/50">Sous 48h</p>
-              </div>
-              <div className="text-center lg:text-left">
-                <div className="w-10 h-10 mx-auto lg:mx-0 bg-sage-100 rounded-xl flex items-center justify-center mb-2">
-                  <Award className="w-5 h-5 text-sage-600" />
+                <div className="text-left">
+                  <div className="w-9 h-9 bg-white/80 backdrop-blur-sm rounded-xl flex items-center justify-center mb-1.5 shadow-sm">
+                    <Award className="w-4 h-4 text-sage-600" />
+                  </div>
+                  <p className="text-sm font-medium text-forest">Diplômé</p>
+                  <p className="text-xs text-forest/50">HEPH Condorcet</p>
                 </div>
-                <p className="text-sm font-medium text-forest">Diplômé</p>
-                <p className="text-xs text-forest/50">D&apos;État</p>
               </div>
             </motion.div>
           </motion.div>
 
-          {/* 3D Model */}
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.3, duration: 1 }}
-            className="relative hidden lg:block"
-          >
-            <FootModel />
-            
-            {/* Floating info cards */}
-            <motion.div 
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 1, duration: 0.5 }}
-              className="absolute top-12 right-0 bg-white/95 backdrop-blur-sm rounded-2xl p-4 shadow-lg border border-sage-100 z-10"
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-sage-100 rounded-full flex items-center justify-center">
-                  <svg className="w-5 h-5 text-sage-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-forest">Scanner 3D</p>
-                  <p className="text-xs text-sage-600">Haute précision</p>
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div 
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 1.2, duration: 0.5 }}
-              className="absolute bottom-32 left-0 bg-white/95 backdrop-blur-sm rounded-2xl p-4 shadow-lg border border-sage-100 z-10"
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-sage-100 rounded-full flex items-center justify-center">
-                  <svg className="w-5 h-5 text-sage-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-                  </svg>
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-forest">Soins personnalisés</p>
-                  <p className="text-xs text-sage-600">Sur mesure</p>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
+          {/* Right side - Empty for 3D model to show through on desktop */}
+          <div className="hidden lg:block" />
         </div>
       </div>
 
-      {/* Scroll indicator */}
+      {/* Mouse interaction hint - Desktop only */}
+      <motion.div 
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 2, duration: 0.6 }}
+        className="hidden lg:flex absolute bottom-8 right-8 z-[15] items-center gap-2 text-sage-500 text-sm"
+      >
+        <svg className="w-5 h-5 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122" />
+        </svg>
+        <span className="opacity-60">Bougez la souris pour interagir</span>
+      </motion.div>
+
+      {/* Scroll indicator - Hidden on mobile for space */}
       <motion.div 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5, duration: 0.6 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
+        className="hidden lg:block absolute bottom-8 left-1/2 -translate-x-1/2 z-[15]"
       >
         <div className="flex flex-col items-center gap-2 text-sage-500">
           <span className="text-xs uppercase tracking-wider">Découvrir</span>

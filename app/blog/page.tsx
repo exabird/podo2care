@@ -117,11 +117,15 @@ export default function BlogPage() {
                 >
                   <Link href={`/blog/${article.slug}`}>
                     <div className="bg-white rounded-3xl border border-sage-100 overflow-hidden hover:shadow-xl hover:shadow-sage-200/30 transition-all duration-500 h-full flex flex-col">
-                      {/* Image placeholder */}
-                      <div className="h-48 bg-gradient-to-br from-sage-100 to-sage-200 relative overflow-hidden">
-                        <div className="absolute inset-0 flex items-center justify-center">
-                          <ArticleIcon type={article.image} />
-                        </div>
+                      {/* Image */}
+                      <div className="h-48 relative overflow-hidden">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img 
+                          src={article.imageUrl} 
+                          alt={article.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
                         <div className="absolute top-4 left-4">
                           <span className="inline-flex items-center gap-1 px-3 py-1 bg-white/90 backdrop-blur-sm rounded-full text-xs font-medium text-sage-700">
                             <Tag className="w-3 h-3" />

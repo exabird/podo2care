@@ -1,104 +1,188 @@
 'use client'
 
-import { Suspense, useRef } from 'react'
-import { Canvas, useFrame } from '@react-three/fiber'
-import { useGLTF, Environment, ContactShadows, Float, OrbitControls } from '@react-three/drei'
+import { Suspense, useRef, useState, useEffect } from 'react'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import { useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
 
-function Model() {
-  const { scene } = useGLTF('/models/mens_foot_3d_scan.glb')
-  const modelRef = useRef<THREE.Group>(null)
+// Mouse/Touch tracking
+let mouseX = 0
+let mouseY = 0
+let touchRotationY = 0
+let scrollProgress = 0
+let isTouching = false
+let isHorizontalSwipe = false
 
-  // Slow auto-rotation
-  useFrame((state) => {
-    if (modelRef.current) {
-      modelRef.current.rotation.y = Math.sin(state.clock.elapsedTime * 0.3) * 0.3 + Math.PI * 0.75
+function Foot({ isMobile = false }: { isMobile?: boolean }) {
+  const groupRef = useRef<THREE.Group>(null)
+  const { scene } = useGLTF('/models/foot2.glb')
+  const { clock } = useThree()
+  
+  useFrame(() => {
+    if (groupRef.current) {
+      // Rotation automatique oscillante de 90° (±45°) - très lente (désactivée si touch actif)
+      const autoRotation = isTouching ? 0 : Math.sin(clock.elapsedTime * 0.15) * (Math.PI / 4)
+      
+      // Scroll rotation (ajoute jusqu'à 180° de rotation basé sur le scroll)
+      const scrollRotation = scrollProgress * Math.PI
+      
+      // Effet de souris/touch + rotation automatique + rotation de base (30°) + scroll
+      const baseY = Math.PI / 6
+      const baseX = Math.PI / 9 // 20° vers le bas
+      
+      let targetY: number
+      let targetX: number
+      
+      if (isMobile) {
+        // Sur mobile: rotation tactile horizontale uniquement
+        targetY = baseY + touchRotationY + (isTouching ? 0 : autoRotation) + scrollRotation
+        targetX = baseX // Pas de rotation X sur mobile (réservé au scroll)
+      } else {
+        // Sur desktop: souris + auto-rotation
+        targetY = mouseX * 0.8 + baseY + autoRotation + scrollRotation
+        targetX = mouseY * 0.3 + baseX
+      }
+      
+      groupRef.current.rotation.y += (targetY - groupRef.current.rotation.y) * 0.08
+      groupRef.current.rotation.x += (targetX - groupRef.current.rotation.x) * 0.08
     }
   })
-
+  
+  // Position: centré sur mobile dans le conteneur 60%, décalé sur desktop
+  const xPos = isMobile ? 0 : 1.5
+  const yPos = isMobile ? 0.3 : 0.3
+  const modelScale = isMobile ? 2.2 : 2.2  // Zoom réduit de 30%
+  
   return (
-    <Float
-      speed={2}
-      rotationIntensity={0.2}
-      floatIntensity={0.5}
-    >
-      <group ref={modelRef}>
-        <primitive 
-          object={scene} 
-          scale={8}
-          position={[0, -1, 0]}
-          rotation={[0.2, 0, 0]}
-        />
-      </group>
-    </Float>
+    <group ref={groupRef} position={[xPos, yPos, 0]} scale={modelScale} rotation={[Math.PI / 9, Math.PI / 6, 0]}>
+      <primitive object={scene} />
+    </group>
   )
 }
 
-function LoadingFallback() {
-  return (
-    <mesh>
-      <sphereGeometry args={[1, 32, 32]} />
-      <meshStandardMaterial color="#687a59" wireframe />
-    </mesh>
-  )
-}
+export default function FootModel({ className = '', forceMobile = false }: { className?: string, forceMobile?: boolean }) {
+  const [mounted, setMounted] = useState(false)
+  const [isMobile, setIsMobile] = useState(forceMobile)
+  const containerRef = useRef<HTMLDivElement>(null)
+  
+  useEffect(() => {
+    setMounted(true)
+    
+    // Set mobile based on prop (passed from parent based on CSS breakpoint)
+    setIsMobile(forceMobile)
+    
+    const onMouseMove = (e: MouseEvent) => {
+      mouseX = (e.clientX / window.innerWidth) * 2 - 1
+      mouseY = (e.clientY / window.innerHeight) * 2 - 1
+    }
+    
+    // Touch tracking for mobile - variables locales
+    let touchStartX = 0
+    let touchStartY = 0
+    let lastTouchRotationY = 0
+    let directionLocked = false
+    
+    const onTouchStart = (e: TouchEvent) => {
+      // Vérifier si le touch est dans la zone du hero
+      const touchY = e.touches[0].clientY
+      const heroSection = document.getElementById('accueil')
+      if (heroSection && e.touches.length === 1) {
+        const rect = heroSection.getBoundingClientRect()
+        // Si le touch est dans la section hero (zone 3D, environ 60% du haut)
+        const heroTop = rect.top
+        const hero3DBottom = rect.top + (rect.height * 0.6)
+        if (touchY >= heroTop && touchY <= hero3DBottom) {
+          touchStartX = e.touches[0].clientX
+          touchStartY = e.touches[0].clientY
+          lastTouchRotationY = touchRotationY
+          directionLocked = false
+          isHorizontalSwipe = false
+        }
+      }
+    }
+    
+    const onTouchMove = (e: TouchEvent) => {
+      if (e.touches.length === 1 && touchStartX !== 0) {
+        const deltaX = e.touches[0].clientX - touchStartX
+        const deltaY = e.touches[0].clientY - touchStartY
+        
+        // Détecter la direction au premier mouvement significatif
+        if (!directionLocked && (Math.abs(deltaX) > 10 || Math.abs(deltaY) > 10)) {
+          directionLocked = true
+          // Si le mouvement horizontal est plus grand → c'est un swipe horizontal
+          isHorizontalSwipe = Math.abs(deltaX) > Math.abs(deltaY)
+          if (isHorizontalSwipe) {
+            isTouching = true
+          }
+        }
+        
+        // Si c'est un swipe horizontal, contrôler le modèle
+        if (isHorizontalSwipe && isTouching) {
+          e.preventDefault() // Bloquer le scroll
+          // Rotation Y (gauche/droite) basée sur le swipe horizontal
+          touchRotationY = lastTouchRotationY + (deltaX / window.innerWidth) * Math.PI * 2
+        }
+        // Si c'est un swipe vertical, laisser le scroll normal (ne rien faire)
+      }
+    }
+    
+    const onTouchEnd = () => {
+      isTouching = false
+      isHorizontalSwipe = false
+      directionLocked = false
+      touchStartX = 0
+      touchStartY = 0
+    }
+    
+    // Scroll tracking for rotation effect
+    const onScroll = () => {
+      const heroSection = document.getElementById('accueil')
+      if (heroSection) {
+        const rect = heroSection.getBoundingClientRect()
+        const heroHeight = heroSection.offsetHeight
+        // Calculate progress from 0 to 1 as hero scrolls out of view
+        scrollProgress = Math.max(0, Math.min(1, -rect.top / heroHeight))
+      }
+    }
+    
+    window.addEventListener('mousemove', onMouseMove)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    
+    // Attach touch events to window for global capture
+    window.addEventListener('touchstart', onTouchStart, { passive: true })
+    window.addEventListener('touchmove', onTouchMove, { passive: false }) // passive: false pour pouvoir appeler preventDefault
+    window.addEventListener('touchend', onTouchEnd)
+    window.addEventListener('touchcancel', onTouchEnd)
+    
+    return () => {
+      window.removeEventListener('mousemove', onMouseMove)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('touchstart', onTouchStart)
+      window.removeEventListener('touchmove', onTouchMove)
+      window.removeEventListener('touchend', onTouchEnd)
+      window.removeEventListener('touchcancel', onTouchEnd)
+    }
+  }, [forceMobile])
+  
+  if (!mounted) return null
 
-export default function FootModel() {
   return (
-    <div className="w-full h-full min-h-[500px] relative">
-      {/* Glow effect behind the model */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <div className="w-80 h-80 bg-sage-400/30 rounded-full blur-[100px] animate-pulse" />
-      </div>
-      
+    <div ref={containerRef} className={`absolute inset-0 ${className}`} style={{ zIndex: 5 }}>
       <Canvas
-        camera={{ position: [0, 0, 5], fov: 45 }}
+        camera={{ position: [0, 0, isMobile ? 5 : 6], fov: isMobile ? 50 : 45 }}
+        gl={{ antialias: false, alpha: true, powerPreference: 'low-power' }}
         style={{ background: 'transparent' }}
-        gl={{ antialias: true, alpha: true }}
       >
-        <ambientLight intensity={0.5} />
-        <spotLight
-          position={[10, 10, 10]}
-          angle={0.15}
-          penumbra={1}
-          intensity={1}
-          castShadow
-        />
-        <pointLight position={[-10, -10, -10]} intensity={0.5} color="#a5b396" />
-        <pointLight position={[10, 5, 5]} intensity={0.3} color="#d3c7b3" />
+        <ambientLight intensity={0.6} />
+        <directionalLight position={[5, 8, 5]} intensity={1} />
+        <pointLight position={[-5, 3, -5]} intensity={0.4} color="#a5b396" />
         
-        <Suspense fallback={<LoadingFallback />}>
-          <Model />
+        <Suspense fallback={null}>
+          <Foot isMobile={isMobile} />
         </Suspense>
-
-        <OrbitControls 
-          enableZoom={false}
-          enablePan={false}
-          minPolarAngle={Math.PI / 4}
-          maxPolarAngle={Math.PI / 1.5}
-        />
-
-        <ContactShadows
-          position={[0, -2.5, 0]}
-          opacity={0.4}
-          scale={10}
-          blur={2.5}
-          far={4}
-        />
-        
-        <Environment preset="studio" />
       </Canvas>
-
-      {/* Interactive hint */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 text-sage-500 text-sm opacity-60">
-        <svg className="w-5 h-5 animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11" />
-        </svg>
-        <span>Cliquez et faites glisser pour interagir</span>
-      </div>
     </div>
   )
 }
 
-// Preload the model
-useGLTF.preload('/models/mens_foot_3d_scan.glb')
+useGLTF.preload('/models/foot2.glb')

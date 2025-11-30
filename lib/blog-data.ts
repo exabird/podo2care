@@ -6,6 +6,7 @@ export interface BlogArticle {
   readTime: string
   date: string
   image: string
+  imageUrl: string
   content: string
 }
 
@@ -18,6 +19,7 @@ export const blogArticles: BlogArticle[] = [
     readTime: '5 min',
     date: '2024-11-15',
     image: 'ongle',
+    imageUrl: 'https://images.unsplash.com/photo-1519824145371-296894a0daa9?w=800&h=450&fit=crop&q=80',
     content: `
 ## Qu'est-ce qu'un ongle incarné ?
 
@@ -85,6 +87,7 @@ Un ongle incarné bien traité guérit généralement en 1 à 2 semaines. N'hés
     readTime: '7 min',
     date: '2024-11-10',
     image: 'semelle',
+    imageUrl: 'https://images.unsplash.com/photo-1584515933487-779824d29309?w=800&h=450&fit=crop&q=80',
     content: `
 ## À quoi servent les semelles orthopédiques ?
 
@@ -194,6 +197,7 @@ Un soulagement peut être ressenti rapidement, mais l'effet correcteur complet n
     readTime: '6 min',
     date: '2024-11-05',
     image: 'diabete',
+    imageUrl: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800&h=450&fit=crop&q=80',
     content: `
 ## Pourquoi les pieds des diabétiques sont-ils fragiles ?
 
@@ -293,6 +297,7 @@ La prévention du pied diabétique repose sur :
     readTime: '5 min',
     date: '2024-10-28',
     image: 'talon',
+    imageUrl: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=800&h=450&fit=crop&q=80',
     content: `
 ## La douleur au talon : un motif fréquent de consultation
 
@@ -394,6 +399,7 @@ Avec un traitement adapté, **90% des aponévrosites guérissent en 6 à 12 mois
     readTime: '5 min',
     date: '2024-10-20',
     image: 'mycose',
+    imageUrl: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&h=450&fit=crop&q=80',
     content: `
 ## Qu'est-ce qu'une mycose de l'ongle ?
 
@@ -508,6 +514,7 @@ N'hésitez pas à consulter dès les premiers signes !
     readTime: '4 min',
     date: '2024-10-15',
     image: 'enfant',
+    imageUrl: 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800&h=450&fit=crop&q=80',
     content: `
 ## Le pied plat : qu'est-ce que c'est ?
 
@@ -619,6 +626,7 @@ En cas de doute, n'hésitez pas à consulter : un avis podologique permettra de 
     readTime: '4 min',
     date: '2024-10-08',
     image: 'cors',
+    imageUrl: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&h=450&fit=crop&q=80',
     content: `
 ## Cors et durillons : quelle différence ?
 
@@ -734,6 +742,7 @@ La consultation podologique est la solution la plus sûre et la plus efficace !
     readTime: '5 min',
     date: '2024-10-01',
     image: 'chaussures',
+    imageUrl: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&h=450&fit=crop&q=80',
     content: `
 ## Pourquoi le choix des chaussures est-il si important ?
 
@@ -870,6 +879,7 @@ Vos pieds vous portent toute la vie : ils méritent de bonnes chaussures !
     readTime: '6 min',
     date: '2024-09-25',
     image: 'hallux',
+    imageUrl: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&h=450&fit=crop&q=80',
     content: `
 ## Qu'est-ce que l'hallux valgus ?
 
@@ -1027,6 +1037,7 @@ Consultez votre podologue pour un bilan et des conseils personnalisés !
     readTime: '4 min',
     date: '2024-09-18',
     image: 'transpiration',
+    imageUrl: 'https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=800&h=450&fit=crop&q=80',
     content: `
 ## La transpiration des pieds : un phénomène normal
 

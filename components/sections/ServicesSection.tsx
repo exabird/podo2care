@@ -3,74 +3,56 @@
 import { motion } from 'framer-motion'
 import { Footprints, Shield, Heart, Sparkles, ArrowRight, Activity, Baby } from 'lucide-react'
 import Link from 'next/link'
-import { 
-  PedicureIllustration, 
-  OrthopedicInsoleIllustration, 
-  DiagnosticIllustration, 
-  DiabetesIllustration, 
-  SportIllustration, 
-  PediatricIllustration 
-} from '@/components/illustrations/ServiceIllustrations'
+
+// Note: ArrowRight et Link sont utilisés dans le CTA en bas de section
 
 const services = [
   {
     icon: Footprints,
-    illustration: PedicureIllustration,
+    image: 'https://images.unsplash.com/photo-1519824145371-296894a0daa9?w=400&h=280&fit=crop&q=80',
     title: 'Soins de pédicurie',
     description: 'Traitement expert des cors, durillons, ongles incarnés et mycoses pour retrouver confort et mobilité.',
     features: ['Cors & durillons', 'Ongles incarnés', 'Verrues plantaires', 'Mycoses'],
-    price: 'À partir de 35€',
-    duration: '30-45 min',
     color: 'sage',
   },
   {
     icon: Shield,
-    illustration: OrthopedicInsoleIllustration,
+    image: 'https://images.unsplash.com/photo-1584515933487-779824d29309?w=400&h=280&fit=crop&q=80',
     title: 'Semelles orthopédiques',
     description: 'Semelles sur mesure conçues par scanner 3D pour corriger les troubles posturaux.',
     features: ['Analyse posturale', 'Scanner 3D', 'Conception CAO', 'Garantie adaptation'],
-    price: 'À partir de 150€',
-    duration: '45-60 min',
     color: 'sand',
   },
   {
     icon: Heart,
-    illustration: DiagnosticIllustration,
+    image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=400&h=280&fit=crop&q=80',
     title: 'Bilan podologique',
     description: "Examen complet de vos pieds et posture pour identifier les déséquilibres.",
     features: ['Examen biomécanique', 'Baropodométrie', 'Analyse de la marche', 'Recommandations'],
-    price: 'À partir de 60€',
-    duration: '60 min',
     color: 'sage',
   },
   {
     icon: Sparkles,
-    illustration: DiabetesIllustration,
+    image: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=400&h=280&fit=crop&q=80',
     title: 'Suivi diabétique',
     description: 'Programme spécialisé grade 1-3 avec soins préventifs et éducation thérapeutique.',
     features: ['Bilan annuel', 'Soins préventifs', 'Prévention plaies', 'Coordination médicale'],
-    price: 'Prise en charge SS',
-    duration: '30-45 min',
     color: 'sand',
   },
   {
     icon: Activity,
-    illustration: SportIllustration,
+    image: 'https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=400&h=280&fit=crop&q=80',
     title: 'Podologie du sport',
     description: 'Prise en charge des sportifs : prévention, performance et récupération.',
     features: ['Bilan sportif', 'Semelles sport', 'Prévention blessures', 'Strapping'],
-    price: 'À partir de 60€',
-    duration: '45-60 min',
     color: 'sage',
   },
   {
     icon: Baby,
-    illustration: PediatricIllustration,
+    image: 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=400&h=280&fit=crop&q=80',
     title: 'Podologie pédiatrique',
     description: "Suivi du développement du pied de l'enfant et dépistage précoce.",
     features: ['Dépistage précoce', 'Pieds plats/creux', 'Troubles marche', 'Semelles enfant'],
-    price: 'À partir de 40€',
-    duration: '30-45 min',
     color: 'sand',
   },
 ]
@@ -130,72 +112,55 @@ export default function ServicesSection() {
           viewport={{ once: true, margin: '-100px' }}
           className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
-          {services.map((service) => {
-            const IllustrationComponent = service.illustration
-            return (
-              <motion.div
-                key={service.title}
-                variants={itemVariants}
-                className={`group relative rounded-3xl border transition-all duration-500 hover:shadow-xl overflow-hidden ${
-                  service.color === 'sage' 
-                    ? 'bg-white border-sage-100 hover:border-sage-200 hover:shadow-sage-200/50' 
-                    : 'bg-white border-sand-100 hover:border-sand-200 hover:shadow-sand-200/50'
-                }`}
-              >
-                {/* Illustration */}
-                <div className="relative overflow-hidden">
-                  <IllustrationComponent className="w-full h-40 object-cover" />
-                  <div className={`absolute top-4 left-4 w-12 h-12 rounded-xl flex items-center justify-center ${
-                    service.color === 'sage' ? 'bg-sage-500' : 'bg-sand-500'
-                  }`}>
-                    <service.icon className="w-6 h-6 text-white" />
-                  </div>
+          {services.map((service) => (
+            <motion.div
+              key={service.title}
+              variants={itemVariants}
+              className={`group relative rounded-3xl border transition-all duration-500 hover:shadow-xl overflow-hidden ${
+                service.color === 'sage' 
+                  ? 'bg-white border-sage-100 hover:border-sage-200 hover:shadow-sage-200/50' 
+                  : 'bg-white border-sand-100 hover:border-sand-200 hover:shadow-sand-200/50'
+              }`}
+            >
+              {/* Image */}
+              <div className="relative h-44 overflow-hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={service.image}
+                  alt={service.title}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/10 to-transparent" />
+                <div className={`absolute top-4 left-4 w-12 h-12 rounded-xl flex items-center justify-center backdrop-blur-sm ${
+                  service.color === 'sage' ? 'bg-sage-500/90' : 'bg-sand-500/90'
+                }`}>
+                  <service.icon className="w-6 h-6 text-white" />
                 </div>
+              </div>
 
-                {/* Content */}
-                <div className="p-6">
-                  <h3 className="font-display text-xl font-semibold text-forest mb-2">
-                    {service.title}
-                  </h3>
-                  <p className="text-sm text-forest/60 leading-relaxed mb-4">
-                    {service.description}
-                  </p>
+              {/* Content */}
+              <div className="p-6">
+                <h3 className="font-display text-xl font-semibold text-forest mb-2">
+                  {service.title}
+                </h3>
+                <p className="text-sm text-forest/60 leading-relaxed mb-4">
+                  {service.description}
+                </p>
 
-                  {/* Price & Duration */}
-                  <div className="flex items-center gap-4 mb-4 pb-4 border-b border-sage-100">
-                    <span className={`text-sm font-semibold ${service.color === 'sage' ? 'text-sage-600' : 'text-sand-700'}`}>
-                      {service.price}
-                    </span>
-                    <span className="text-xs text-forest/40">•</span>
-                    <span className="text-sm text-forest/50">{service.duration}</span>
-                  </div>
-
-                  {/* Features */}
-                  <ul className="space-y-1.5 mb-5">
-                    {service.features.map((feature) => (
-                      <li key={feature} className="flex items-center gap-2 text-sm text-forest/70">
-                        <svg className={`w-4 h-4 flex-shrink-0 ${service.color === 'sage' ? 'text-sage-500' : 'text-sand-600'}`} fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                        </svg>
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* Link */}
-                  <Link 
-                    href="#contact" 
-                    className={`inline-flex items-center gap-2 text-sm font-medium transition-colors ${
-                      service.color === 'sage' ? 'text-sage-600 hover:text-sage-700' : 'text-sand-700 hover:text-sand-800'
-                    }`}
-                  >
-                    Prendre RDV
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                </div>
-              </motion.div>
-            )
-          })}
+                {/* Features */}
+                <ul className="space-y-1.5">
+                  {service.features.map((feature) => (
+                    <li key={feature} className="flex items-center gap-2 text-sm text-forest/70">
+                      <svg className={`w-4 h-4 flex-shrink-0 ${service.color === 'sage' ? 'text-sage-500' : 'text-sand-600'}`} fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                      </svg>
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </motion.div>
+          ))}
         </motion.div>
 
         {/* CTA */}

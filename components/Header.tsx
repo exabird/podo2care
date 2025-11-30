@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { Menu, X, Phone } from 'lucide-react'
+import Logo from '@/components/Logo'
 
 const navigation = [
   { name: 'Accueil', href: '/#accueil' },
@@ -35,13 +36,8 @@ export default function Header() {
       <nav className="container-main">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-10 h-10 bg-sage-600 rounded-full flex items-center justify-center group-hover:scale-105 transition-transform">
-              <span className="text-white font-display font-bold text-lg">P</span>
-            </div>
-            <span className="font-display text-2xl font-semibold text-forest">
-              Pod<span className="text-sage-600">2</span>care
-            </span>
+          <Link href="/" className="group hover:opacity-90 transition-opacity">
+            <Logo theme="light" />
           </Link>
 
           {/* Desktop Navigation */}
@@ -60,11 +56,11 @@ export default function Header() {
           {/* CTA Button */}
           <div className="hidden md:flex items-center gap-4">
             <a 
-              href="tel:+33123456789" 
+              href="tel:+32471996947" 
               className="flex items-center gap-2 text-sage-700 hover:text-sage-600 transition-colors"
             >
               <Phone className="w-4 h-4" />
-              <span className="font-medium">01 23 45 67 89</span>
+              <span className="font-medium">+32 471 99 69 47</span>
             </a>
             <Link href="#contact" className="btn-primary">
               Prendre RDV

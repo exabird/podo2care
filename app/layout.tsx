@@ -4,9 +4,9 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
-  title: 'Pod2care | Cabinet de Podologie',
-  description: 'Votre cabinet de podologie spécialisé dans les soins des pieds, semelles orthopédiques et bien-être. Prenez rendez-vous dès maintenant.',
-  keywords: ['podologie', 'podologue', 'soins des pieds', 'semelles orthopédiques', 'Pod2care'],
+  title: 'Podo2Care | Cabinet de Podologie à Nivelles',
+  description: 'Votre cabinet de podologie spécialisé dans les soins des pieds, semelles orthopédiques et bien-être à Nivelles. Prenez rendez-vous dès maintenant.',
+  keywords: ['podologie', 'podologue', 'soins des pieds', 'semelles orthopédiques', 'Podo2Care', 'Nivelles'],
 }
 
 export default function RootLayout({

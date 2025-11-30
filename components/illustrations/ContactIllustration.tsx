@@ -53,16 +53,16 @@ export default function ContactIllustration({ className = '' }: { className?: st
         </circle>
       </g>
       
-      {/* Paris label */}
+      {/* Nivelles label */}
       <g transform="translate(230, 125)">
         <rect width="80" height="30" rx="15" fill="white" />
-        <text x="40" y="20" textAnchor="middle" fontSize="12" fontWeight="600" fill="#363f30">Paris 14e</text>
+        <text x="40" y="20" textAnchor="middle" fontSize="12" fontWeight="600" fill="#363f30">Nivelles</text>
       </g>
       
-      {/* Metro icon */}
+      {/* Location icon */}
       <g transform="translate(125, 195)">
         <circle cx="12" cy="12" r="12" fill="#516145" />
-        <text x="12" y="17" textAnchor="middle" fontSize="12" fontWeight="bold" fill="white">M</text>
+        <text x="12" y="17" textAnchor="middle" fontSize="12" fontWeight="bold" fill="white">📍</text>
       </g>
       
       {/* Trees/parks */}

@@ -1,15 +1,50 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { MapPin, Phone, Mail, Clock, ExternalLink } from 'lucide-react'
-import ContactIllustration from '@/components/illustrations/ContactIllustration'
+import { MapPin, Phone, Mail, Clock, Send, Calendar } from 'lucide-react'
+import { useState } from 'react'
+
+const contactInfo = [
+  {
+    icon: MapPin,
+    label: 'Adresse',
+    value: 'Avenue de France 9',
+    detail: '1400 Nivelles, Belgique',
+  },
+  {
+    icon: Phone,
+    label: 'Téléphone',
+    value: '+32 471 99 69 47',
+    href: 'tel:+32471996947',
+  },
+  {
+    icon: Mail,
+    label: 'Email',
+    value: 'contact@podo2care.be',
+    href: 'mailto:contact@podo2care.be',
+  },
+]
+
+const hours = [
+  { day: 'Lundi - Vendredi', time: '9h00 - 19h00' },
+  { day: 'Samedi', time: '9h00 - 13h00' },
+  { day: 'Dimanche', time: 'Fermé' },
+]
 
 export default function ContactSection() {
+  const [formState, setFormState] = useState({ name: '', email: '', phone: '', message: '' })
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    alert('Merci pour votre message ! Nous vous recontacterons rapidement.')
+    setFormState({ name: '', email: '', phone: '', message: '' })
+  }
+
   return (
-    <section id="contact" className="section-padding relative overflow-hidden">
+    <section id="contact" className="section-padding relative overflow-hidden bg-cream">
       {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-cream via-white to-sand-50" />
-      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-sage-100/40 rounded-full blur-3xl" />
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-sage-200/30 rounded-full blur-3xl" />
+      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-sand-200/30 rounded-full blur-3xl" />
       
       <div className="container-main relative z-10">
         {/* Header */}
@@ -28,166 +63,197 @@ export default function ContactSection() {
             <span className="text-sage-600">rendez-vous</span>
           </h2>
           <p className="text-lg text-forest/60">
-            Notre équipe vous accueille du lundi au samedi. N&apos;hésitez pas à nous contacter.
+            Une question ? Un rendez-vous ? Contactez-nous par téléphone 
+            ou via le formulaire ci-dessous.
           </p>
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
-          {/* Map Illustration + Contact Info */}
+          {/* Left - Contact Info & Image */}
           <motion.div 
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.8 }}
+            className="space-y-8"
           >
-            {/* Map */}
-            <div className="mb-8 rounded-3xl overflow-hidden shadow-lg">
-              <ContactIllustration className="w-full h-auto" />
+            {/* Cabinet Image - Podologie / Bien-être */}
+            <div className="relative rounded-3xl overflow-hidden shadow-2xl shadow-sage-900/10">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img 
+                src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=600&h=400&fit=crop&q=80"
+                alt="Cabinet de podologie Podo2Care"
+                className="w-full h-64 object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-forest/60 to-transparent" />
+              <div className="absolute bottom-4 left-4 text-white">
+                <p className="font-display font-semibold text-lg">Cabinet Podo2Care</p>
+                <p className="text-sm text-white/80">Nivelles, Belgique</p>
+              </div>
             </div>
 
             {/* Contact cards */}
-            <div className="grid sm:grid-cols-2 gap-4">
-              {/* Address Card */}
-              <div className="bg-white rounded-2xl p-5 border border-sage-100 hover:shadow-lg hover:shadow-sage-100/50 transition-shadow">
-                <div className="flex gap-3">
-                  <div className="w-10 h-10 bg-sage-100 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-5 h-5 text-sage-600" />
+            <div className="grid gap-4">
+              {contactInfo.map((info, index) => (
+                <motion.div
+                  key={info.label}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1, duration: 0.5 }}
+                  className="flex items-center gap-4 p-4 bg-white rounded-2xl shadow-sm border border-sage-100 hover:shadow-md transition-shadow"
+                >
+                  <div className="w-12 h-12 bg-sage-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <info.icon className="w-5 h-5 text-sage-600" />
                   </div>
                   <div>
-                    <h3 className="font-display font-semibold text-forest text-sm mb-1">Adresse</h3>
-                    <p className="text-forest/60 text-sm">
-                      123 Rue de la Santé<br />
-                      75014 Paris
-                    </p>
-                    <a 
-                      href="https://maps.google.com" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 mt-2 text-xs text-sage-600 hover:text-sage-700 transition-colors"
-                    >
-                      Voir sur Google Maps
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
+                    <p className="text-sm text-forest/50">{info.label}</p>
+                    {info.href ? (
+                      <a href={info.href} className="font-medium text-forest hover:text-sage-600 transition-colors">
+                        {info.value}
+                      </a>
+                    ) : (
+                      <>
+                        <p className="font-medium text-forest">{info.value}</p>
+                        {info.detail && <p className="text-sm text-forest/60">{info.detail}</p>}
+                      </>
+                    )}
                   </div>
-                </div>
-              </div>
+                </motion.div>
+              ))}
+            </div>
 
-              {/* Phone Card */}
-              <div className="bg-white rounded-2xl p-5 border border-sage-100 hover:shadow-lg hover:shadow-sage-100/50 transition-shadow">
-                <div className="flex gap-3">
-                  <div className="w-10 h-10 bg-sage-100 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <Phone className="w-5 h-5 text-sage-600" />
-                  </div>
-                  <div>
-                    <h3 className="font-display font-semibold text-forest text-sm mb-1">Téléphone</h3>
-                    <a 
-                      href="tel:+33123456789" 
-                      className="text-lg font-medium text-sage-600 hover:text-sage-700 transition-colors"
-                    >
-                      01 23 45 67 89
-                    </a>
-                  </div>
+            {/* Hours */}
+            <div className="bg-white rounded-3xl p-6 shadow-sm border border-sage-100">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 bg-sage-100 rounded-xl flex items-center justify-center">
+                  <Clock className="w-5 h-5 text-sage-600" />
                 </div>
+                <h3 className="font-display text-lg font-semibold text-forest">Horaires d&apos;ouverture</h3>
               </div>
-
-              {/* Email Card */}
-              <div className="bg-white rounded-2xl p-5 border border-sage-100 hover:shadow-lg hover:shadow-sage-100/50 transition-shadow">
-                <div className="flex gap-3">
-                  <div className="w-10 h-10 bg-sage-100 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <Mail className="w-5 h-5 text-sage-600" />
+              <div className="space-y-2">
+                {hours.map((hour) => (
+                  <div key={hour.day} className="flex justify-between text-sm">
+                    <span className="text-forest/70">{hour.day}</span>
+                    <span className="font-medium text-forest">{hour.time}</span>
                   </div>
-                  <div>
-                    <h3 className="font-display font-semibold text-forest text-sm mb-1">Email</h3>
-                    <a 
-                      href="mailto:contact@pod2care.fr" 
-                      className="text-sage-600 hover:text-sage-700 transition-colors text-sm"
-                    >
-                      contact@pod2care.fr
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* Hours Card */}
-              <div className="bg-white rounded-2xl p-5 border border-sage-100 hover:shadow-lg hover:shadow-sage-100/50 transition-shadow">
-                <div className="flex gap-3">
-                  <div className="w-10 h-10 bg-sage-100 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <Clock className="w-5 h-5 text-sage-600" />
-                  </div>
-                  <div className="text-sm">
-                    <h3 className="font-display font-semibold text-forest mb-1">Horaires</h3>
-                    <p className="text-forest/60">Lun-Ven : <span className="text-forest">9h-19h</span></p>
-                    <p className="text-forest/60">Sam : <span className="text-forest">9h-13h</span></p>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
+
+            {/* DoctorAnytime CTA */}
+            <motion.a
+              href="https://www.doctoranytime.be/d/podologue/martin-beirnaert"
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="flex items-center justify-center gap-3 w-full p-4 bg-sage-600 hover:bg-sage-700 text-white rounded-2xl font-medium transition-colors shadow-lg shadow-sage-600/30"
+            >
+              <Calendar className="w-5 h-5" />
+              Réserver sur DoctorAnytime
+            </motion.a>
           </motion.div>
 
-          {/* Booking CTA */}
+          {/* Right - Form */}
           <motion.div 
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.8 }}
           >
-            <div className="bg-gradient-to-br from-sage-500 to-sage-600 rounded-3xl p-8 lg:p-10 text-white h-full flex flex-col justify-center">
-              <div className="mb-8">
-                <h3 className="font-display text-2xl lg:text-3xl font-semibold mb-4">
-                  Réservez votre consultation
-                </h3>
-                <p className="text-sage-100 leading-relaxed">
-                  Prenez rendez-vous en ligne facilement et rapidement. 
-                  Choisissez le créneau qui vous convient le mieux.
+            <form onSubmit={handleSubmit} className="bg-white rounded-3xl p-8 shadow-xl shadow-sage-200/50 border border-sage-100">
+              <h3 className="font-display text-xl font-semibold text-forest mb-6">
+                Envoyez-nous un message
+              </h3>
+
+              <div className="space-y-5">
+                <div>
+                  <label htmlFor="name" className="block text-sm font-medium text-forest/70 mb-2">
+                    Nom complet
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    value={formState.name}
+                    onChange={(e) => setFormState({ ...formState, name: e.target.value })}
+                    required
+                    className="w-full px-4 py-3 rounded-xl border border-sage-200 focus:border-sage-500 focus:ring-2 focus:ring-sage-200 outline-none transition-all text-forest"
+                    placeholder="Jean Dupont"
+                  />
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label htmlFor="email" className="block text-sm font-medium text-forest/70 mb-2">
+                      Email
+                    </label>
+                    <input
+                      type="email"
+                      id="email"
+                      value={formState.email}
+                      onChange={(e) => setFormState({ ...formState, email: e.target.value })}
+                      required
+                      className="w-full px-4 py-3 rounded-xl border border-sage-200 focus:border-sage-500 focus:ring-2 focus:ring-sage-200 outline-none transition-all text-forest"
+                      placeholder="email@exemple.be"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="phone" className="block text-sm font-medium text-forest/70 mb-2">
+                      Téléphone
+                    </label>
+                    <input
+                      type="tel"
+                      id="phone"
+                      value={formState.phone}
+                      onChange={(e) => setFormState({ ...formState, phone: e.target.value })}
+                      className="w-full px-4 py-3 rounded-xl border border-sage-200 focus:border-sage-500 focus:ring-2 focus:ring-sage-200 outline-none transition-all text-forest"
+                      placeholder="+32 4XX XX XX XX"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="message" className="block text-sm font-medium text-forest/70 mb-2">
+                    Votre message
+                  </label>
+                  <textarea
+                    id="message"
+                    rows={4}
+                    value={formState.message}
+                    onChange={(e) => setFormState({ ...formState, message: e.target.value })}
+                    required
+                    className="w-full px-4 py-3 rounded-xl border border-sage-200 focus:border-sage-500 focus:ring-2 focus:ring-sage-200 outline-none transition-all resize-none text-forest"
+                    placeholder="Décrivez votre demande..."
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full flex items-center justify-center gap-2 py-4 px-6 bg-forest hover:bg-forest/90 text-white rounded-xl font-medium transition-all shadow-lg shadow-forest/20 hover:shadow-xl hover:shadow-forest/30"
+                >
+                  <Send className="w-4 h-4" />
+                  Envoyer le message
+                </button>
+
+                <p className="text-xs text-center text-forest/50 mt-4">
+                  En soumettant ce formulaire, vous acceptez notre politique de confidentialité.
                 </p>
               </div>
+            </form>
 
-              {/* Booking options */}
-              <div className="space-y-4">
-                <a 
-                  href="https://www.doctolib.fr" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-3 w-full py-4 px-6 bg-white text-sage-700 font-semibold rounded-2xl hover:bg-sage-50 transition-colors"
-                >
-                  <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
-                  </svg>
-                  Prendre RDV sur Doctolib
-                </a>
-                
-                <div className="text-center text-sage-200 text-sm">ou</div>
-                
-                <a 
-                  href="tel:+33123456789"
-                  className="flex items-center justify-center gap-3 w-full py-4 px-6 bg-sage-600 text-white font-semibold rounded-2xl border-2 border-white/30 hover:bg-sage-500 transition-colors"
-                >
-                  <Phone className="w-5 h-5" />
-                  Appeler le cabinet
-                </a>
-              </div>
-
-              {/* Info badges */}
-              <div className="flex flex-wrap gap-3 mt-8 pt-8 border-t border-white/20">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/10 rounded-full text-sm">
-                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                  </svg>
-                  Conventionné
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/10 rounded-full text-sm">
-                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                  </svg>
-                  Carte Vitale
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/10 rounded-full text-sm">
-                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                  </svg>
-                  Accès PMR
-                </span>
-              </div>
+            {/* Map - Nivelles */}
+            <div className="mt-6 rounded-3xl overflow-hidden h-48 relative">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2533.8!2d4.3269!3d50.5978!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c3c90c5b2e3a97%3A0x0!2sAvenue%20de%20France%209%2C%201400%20Nivelles!5e0!3m2!1sfr!2sbe!4v1700000000000!5m2!1sfr!2sbe"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="grayscale hover:grayscale-0 transition-all duration-500"
+              />
             </div>
           </motion.div>
         </div>

@@ -2,30 +2,29 @@
 
 import { motion } from 'framer-motion'
 import { GraduationCap, Award, Users, Clock, Heart, Stethoscope } from 'lucide-react'
-import AboutIllustration from '@/components/illustrations/AboutIllustration'
 
 const stats = [
   { icon: Clock, value: '10+', label: "Années d'expérience" },
-  { icon: Users, value: '500+', label: 'Patients suivis' },
-  { icon: Award, value: '100%', label: 'Satisfaction' },
-  { icon: GraduationCap, value: 'DE', label: "Diplômé d'État" },
+  { icon: Users, value: '140+', label: 'Avis vérifiés' },
+  { icon: Award, value: '9.9/10', label: 'Note moyenne' },
+  { icon: GraduationCap, value: 'HEPH', label: 'Condorcet' },
 ]
 
 const values = [
   {
     icon: Heart,
-    title: 'Écoute & Bienveillance',
-    description: 'Chaque patient est unique. Je prends le temps de comprendre vos besoins.',
+    title: 'Sport & Performance',
+    description: 'Spécialisé dans la podologie du sportif et le pied du sportif.',
   },
   {
     icon: Stethoscope,
-    title: 'Expertise médicale',
-    description: 'Formation continue et équipements de dernière génération.',
+    title: 'Posturologie',
+    description: 'Analyse complète de la posture et des déséquilibres.',
   },
   {
     icon: Users,
-    title: 'Suivi personnalisé',
-    description: "Un accompagnement sur le long terme pour garantir l'efficacité.",
+    title: 'Semelles sur mesure',
+    description: 'Conception de semelles fonctionnelles personnalisées.',
   },
 ]
 
@@ -51,8 +50,19 @@ export default function AboutSection() {
             className="relative"
           >
             <div className="relative max-w-md mx-auto">
-              {/* Main illustration */}
-              <AboutIllustration className="w-full h-auto" />
+              {/* Background shape */}
+              <div className="absolute inset-4 bg-sage-600/20 rounded-[3rem] -rotate-3" />
+              
+              {/* Main photo */}
+              <div className="relative aspect-[4/5] rounded-[3rem] overflow-hidden shadow-2xl">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img 
+                  src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=500&h=625&fit=crop&q=80"
+                  alt="Podologue professionnel"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-forest/50 to-transparent" />
+              </div>
 
               {/* Floating badge */}
               <motion.div 
@@ -71,6 +81,18 @@ export default function AboutSection() {
                     <p className="text-sm text-forest/60">Ordre des podologues</p>
                   </div>
                 </div>
+              </motion.div>
+
+              {/* Experience badge */}
+              <motion.div 
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.5, duration: 0.5 }}
+                className="absolute top-8 -left-4 bg-sage-600 text-white rounded-2xl p-4 shadow-xl"
+              >
+                <p className="font-display text-3xl font-bold">10+</p>
+                <p className="text-sm text-sage-200">ans d&apos;expérience</p>
               </motion.div>
             </div>
           </motion.div>
@@ -93,18 +115,18 @@ export default function AboutSection() {
             
             <div className="space-y-4 text-sage-200 leading-relaxed mb-10">
               <p>
-                Passionné par mon métier depuis plus de 10 ans, je mets mon expertise 
-                au service de votre bien-être. Diplômé de l&apos;Institut de Podologie de Paris,
-                je me suis spécialisé dans la conception de semelles orthopédiques sur mesure
-                et le suivi des patients diabétiques.
+                Je vous reçois à Nivelles pour des analyses de la marche, de la course 
+                et de la posture, ainsi que pour la conception de semelles sur mesure. 
+                Mon objectif : soigner au mieux toutes les pathologies liées au mauvais 
+                positionnement des pieds.
               </p>
               <p>
-                Mon cabinet est équipé des dernières technologies : plateforme de baropodométrie,
-                scanner 3D pour les empreintes, et logiciels de conception assistée par ordinateur.
+                Diplômé de la HEPH Condorcet en podologie-podothérapie, je me suis 
+                spécialisé dans le sport, la posturologie et les douleurs chroniques.
+                Mon cabinet est équipé des dernières technologies d&apos;analyse.
               </p>
               <p className="font-medium text-white">
-                Conventionné secteur 1, je suis agréé par la Sécurité sociale et 
-                la plupart des mutuelles.
+                Numéro d&apos;agrément INAMI : 5-70842-03-701
               </p>
             </div>
 

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { MapPin, Phone, Mail, Clock, Instagram, Facebook } from 'lucide-react'
+import Logo from '@/components/Logo'
 
 export default function Footer() {
   return (
@@ -9,16 +10,11 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <Link href="/" className="flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 bg-sage-500 rounded-full flex items-center justify-center">
-                <span className="text-white font-display font-bold text-lg">P</span>
-              </div>
-              <span className="font-display text-2xl font-semibold text-white">
-                Pod<span className="text-sage-400">2</span>care
-              </span>
+            <Link href="/" className="inline-block mb-4 hover:opacity-90 transition-opacity">
+              <Logo theme="dark" />
             </Link>
             <p className="text-sage-300 leading-relaxed">
-              Votre cabinet de podologie dédié à votre bien-être et à la santé de vos pieds.
+              Votre cabinet de podologie à Nivelles, dédié à votre bien-être et à la santé de vos pieds.
             </p>
           </div>
 
@@ -29,20 +25,20 @@ export default function Footer() {
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-sage-400 mt-0.5 flex-shrink-0" />
                 <span className="text-sage-300">
-                  123 Rue de la Santé<br />
-                  75014 Paris
+                  Avenue de France 9<br />
+                  1400 Nivelles, Belgique
                 </span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-sage-400 flex-shrink-0" />
-                <a href="tel:+33123456789" className="text-sage-300 hover:text-white transition-colors">
-                  01 23 45 67 89
+                <a href="tel:+32471996947" className="text-sage-300 hover:text-white transition-colors">
+                  +32 471 99 69 47
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-sage-400 flex-shrink-0" />
-                <a href="mailto:contact@pod2care.fr" className="text-sage-300 hover:text-white transition-colors">
-                  contact@pod2care.fr
+                <a href="mailto:contact@podo2care.be" className="text-sage-300 hover:text-white transition-colors">
+                  contact@podo2care.be
                 </a>
               </li>
             </ul>
@@ -104,7 +100,7 @@ export default function Footer() {
       <div className="border-t border-sage-800">
         <div className="container-main py-6 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sage-400 text-sm">
-            © {new Date().getFullYear()} Pod2care. Tous droits réservés.
+            © {new Date().getFullYear()} Podo2Care. Tous droits réservés.
           </p>
           <p className="text-sage-500 text-sm">
             Conçu avec soin pour votre bien-être
@@ -114,4 +110,3 @@ export default function Footer() {
     </footer>
   )
 }
-
