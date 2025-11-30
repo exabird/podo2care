@@ -74,7 +74,7 @@ export default function HeroSection() {
                 </svg>
               </span></span>,
               <br />
-              <span className="text-sage-600">ils vous portent</span>
+              <span className="text-sage-600">Eux, ils vous supportent.</span>
             </h1>
 
             <p className="text-sm lg:text-xl text-forest/70 leading-relaxed mb-4 lg:mb-8 max-w-xl mx-auto lg:mx-0">
