@@ -7,7 +7,7 @@ import { ArrowRight, Search, Calendar, Clock, Tag } from 'lucide-react'
 import { getAllArticles } from '@/lib/blog-data'
 import BlogIllustration from '@/components/illustrations/BlogIllustration'
 
-const categories = ['Tous', 'Soins', 'Orthopédie', 'Prévention', 'Pathologies', 'Pédiatrie', 'Hygiène']
+const categories = ['Tous', 'Semelles orthopédiques', 'Soins', 'Prévention', 'Pathologies', 'Pédiatrie', 'Hygiène']
 
 export default function BlogPage() {
   const articles = getAllArticles()
