@@ -51,3 +51,5 @@ export default function ServiceImage({ type, className = '' }: ServiceImageProps
   )
 }
 
+
+

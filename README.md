@@ -55,3 +55,5 @@ npm start
 - **Contenu**: Les textes sont directement dans les composants
 - **Contact**: Mettre à jour les coordonnées dans les fichiers concernés
 
+
+
